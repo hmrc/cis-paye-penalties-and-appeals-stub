@@ -124,7 +124,7 @@ class ManageCisControllerSpec extends AnyFreeSpec
 
     ".getCisAppealablePenalty" - {
       val request = GetAppealablePenaltyRequest(
-        penaltyId = 100001L,
+        penaltyId = 100000001L,
         hmrcOfficeNumber = "100",
         schemeReferenceNumber = "AB123"
       )
