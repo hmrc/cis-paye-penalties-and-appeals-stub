@@ -1,20 +1,20 @@
 [
   {
-    "penaltyId": 100001,
+    "penaltyId": 1000000001,
     "issueDate": "2026-10-23",
     "taxPeriodEndDate": "2027-04-01",
     "penaltyType": "F",
     "penaltyAmount": 998.23
   },
   {
-    "penaltyId": 100002,
+    "penaltyId": 1000000002,
     "issueDate": "2026-10-24",
     "taxPeriodEndDate": "2027-04-01",
     "penaltyType": "F",
     "penaltyAmount": 997.23
   },
   {
-    "penaltyId": 100003,
+    "penaltyId": 1000000003,
     "issueDate": "2026-10-25",
     "taxPeriodEndDate": "2027-04-01",
     "penaltyType": "F",
