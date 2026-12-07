@@ -124,7 +124,7 @@ class ManagePayeControllerSpec extends AnyFreeSpec
 
     ".getPayeAppealablePenalty" - {
       val request = GetAppealablePenaltyRequest(
-        penaltyId = 100001L,
+        penaltyId = 1000000001L,
         hmrcOfficeNumber = "100",
         schemeReferenceNumber = "MZ00001"
       )
