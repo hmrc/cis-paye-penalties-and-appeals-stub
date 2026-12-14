@@ -19,17 +19,23 @@
 var scriptVersion = "3.7.0"
 
 var userProfiles = '[' +
-    '{ "divider":"Getting Started" }, ' +
-    '{ "description":"0 penalties", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"EF789", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
-    '{ "description":"1 penalty", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"GH012", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
-    '{ "description":"3 penalties", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"AB123", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
-    '{ "description":"15 penalties", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"CD456", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"} ' +
+    '{ "divider":"CIS organisations" }, ' +
+    '{ "description":"0 penalties", "service":"cis", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"EF789", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"1 penalty", "service":"cis", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"GH012", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"3 penalties", "service":"cis", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"AB123", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"15 penalties", "service":"cis", "enrolmentKey":"HMRC-CIS-ORG", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"CD456", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "divider":"PAYE organisations" }, ' +
+    '{ "description":"0 penalties", "service":"paye", "enrolmentKey":"IR-PAYE", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"MZ00003", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"1 penalty", "service":"paye", "enrolmentKey":"IR-PAYE", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"MZ00004", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"3 penalties", "service":"paye", "enrolmentKey":"IR-PAYE", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"MZ00001", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"}, ' +
+    '{ "description":"15 penalties", "service":"paye", "enrolmentKey":"IR-PAYE", "identifierName":"TaxOfficeNumber", "identifierValue":"100", "identifierName2":"TaxOfficeReference", "identifierValue2":"MZ00002", "enrolmentStatus":"Activated", "affinityGroup":"Organisation"} ' +
     ']';
 
 
 // Category colors for visual distinction
 var sectionColors = {
-    'getting-started': '#3b82f6'
+    'cis organisations': '#3b82f6',
+    'paye organisations': '#df7136'
 };
 
 var submitFormVal = true;
@@ -260,7 +266,7 @@ function createOverlay() {
       <div id='app-header-inner'>
         <div id='app-title-block'>
           <h1>PAS Test Profiles</h1>
-          <p class='subtitle'>Select a profile to authenticate and proceed to the filing journey</p>
+          <p class='subtitle'>Select a profile to authenticate and proceed to the penalty appeals journey</p>
         </div>
         <div id='app-header-stats'>
           <div class='stat-item'>
@@ -413,7 +419,7 @@ function createOverlay() {
                 document.getElementById('select-user-' + i).addEventListener("click", function(e) {
                     e.preventDefault();
                     clickCount += 1;
-                    submitForm(entry.description, entry.affinityGroup, entry.enrolmentKey, entry.identifierName, entry.identifierValue, entry.enrolmentStatus, authId, submitFormVal, clickCount, entry.returnId, entry.identifierName2, entry.identifierValue2);
+                    submitForm(entry.description, entry.affinityGroup, entry.enrolmentKey, entry.identifierName, entry.identifierValue, entry.enrolmentStatus, authId, submitFormVal, clickCount, entry.returnId, entry.identifierName2, entry.identifierValue2, entry.service);
                 }, false);
             }
         }(i));
@@ -603,7 +609,7 @@ function waitForElement(selector, callback, timeoutMs) {
     })();
 }
 
-function submitForm(description, affinityGroup, enrlKey, idName, idVal, status, authId, submitFormVal, numOfClicks, returnId, idName2, idVal2) {
+function submitForm(description, affinityGroup, enrlKey, idName, idVal, status, authId, submitFormVal, numOfClicks, returnId, idName2, idVal2, service) {
     var rowId = numOfClicks - 1;
 
     // Use the "continue" param from the sign-in URL if present, otherwise fall back to the PAS default
@@ -611,7 +617,7 @@ function submitForm(description, affinityGroup, enrlKey, idName, idVal, status, 
     var isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     var redirectUrl = continueParam
         ? continueParam
-        : (isLocal ? "http://localhost:61002/cis-paye-penalties-and-appeals" : "/cis-paye-penalties-and-appeals");
+        : (isLocal ? "http://localhost:61002/appeal-a-" + service + "-penalty" : "/appeal-a-" + service + "-penalty");
 
     // Add returnId to redirect URL if it exists
     if (returnId && returnId !== "") {
