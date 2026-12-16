@@ -17,7 +17,7 @@
     "penaltyId": 1000000003,
     "issueDate": "2026-10-25",
     "taxPeriodEndDate": "2027-04-01",
-    "penaltyType": "F",
+    "penaltyType": "P",
     "penaltyAmount": 996.23
   },
   {
@@ -101,7 +101,7 @@
     "penaltyId": 1000000015,
     "issueDate": "2026-10-09",
     "taxPeriodEndDate": "2027-04-01",
-    "penaltyType": "F",
+    "penaltyType": "P",
     "penaltyAmount": 120000.27
   }
 ]
